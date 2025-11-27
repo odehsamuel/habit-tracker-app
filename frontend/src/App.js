@@ -7,6 +7,8 @@ function App() {
       <input type="email" name="email" />
       <label htmlFor="">password</label>
       <input type="password" name="password" />
+      <label htmlFor="">confirm Email</label>
+      <input type="password" name="password" />
     </form>
   );
 }
