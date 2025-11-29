@@ -5,15 +5,16 @@ const userRoute = express.Router();
 
 userRoute.get("/", userController.getAllUsers);
 
-userRoute.get("/:id", userController.getSingleUser);
+userRoute.post("/login", userController.loginUser);
 
 userRoute.post("/sign-up", userController.createUser);
 
-userRoute.post("/login", userController.loginUser);
-
-userRoute.post("/logout", userController.logOutUser);
+//protected routes
+userRoute.get("/:id", userController.getSingleUser);
 
 userRoute.patch("/:id", userController.updateUser);
+
+userRoute.post("/logout", userController.logOutUser);
 
 userRoute.delete("/:id", userController.deleteUser);
 

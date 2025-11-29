@@ -3,8 +3,8 @@ const cookieParser = require("cookie-parser");
 const cors = require("cors");
 const db = require("./connect-database");
 const habitRoute = require("./routes/habit-routes");
-// const habitLogRoute = require("./routes/habitLog-routes");
 const userRoute = require("./routes/user-routes");
+const protectRoute = require("./middleware/authProtectMiddleware");
 
 const app = express();
 
@@ -12,6 +12,7 @@ app.use(cors());
 app.use(express.json());
 app.use(cookieParser());
 
+app.use(protectRoute);
 app.use("/users", userRoute);
 app.use("/habits", habitRoute);
 // app.use("/logs", habitLogRoute);
